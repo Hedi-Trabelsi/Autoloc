@@ -48,4 +48,14 @@ public class ReservationController {
     public List<Reservation> getReservationsByDateFinBefore(@PathVariable LocalDate date) {
         return reservationService.getReservationsByDateFinBefore(date);
     }
+
+    @GetMapping("/recupererReservationsParClient/{idClient}")
+    public List<Reservation> getReservationsByClient(@PathVariable Long idClient) {
+        return reservationService.getReservationsByClient(idClient);
+    }
+
+    @GetMapping("/compterReservationsParClient")
+    public List<Object[]> countReservationsByClient() {
+        return reservationService.countReservationsByClient();
+    }
 }
