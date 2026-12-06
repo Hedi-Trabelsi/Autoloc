@@ -42,4 +42,14 @@ public class AgenceController {
     public void supprimerAgence(@PathVariable Long id) {
         agenceService.supprimerAgence(id);
     }
+
+    @GetMapping("/recupererAgencesParVille/{ville}")
+    public List<Agence> getAgencesByVille(@PathVariable String ville) {
+        return agenceService.getAgencesByVille(ville);
+    }
+
+    @GetMapping("/recupererAgencesParNomFinissantPar/{nom}")
+    public List<Agence> getAgencesByNomEndingWith(@PathVariable String nom) {
+        return agenceService.getAgencesByNomEndingWith(nom);
+    }
 }

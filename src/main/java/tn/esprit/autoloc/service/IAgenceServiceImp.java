@@ -53,4 +53,14 @@ public class IAgenceServiceImp implements IAgenceService {
         }
         return agenceAjoutee;
     }
+
+    @Override
+    public List<Agence> getAgencesByVille(String ville) {
+        return agenceRepository.findByVille(ville);
+    }
+
+    @Override
+    public List<Agence> getAgencesByNomEndingWith(String nom) {
+        return agenceRepository.findByNomEndingWith(nom);
+    }
 }
