@@ -1,6 +1,8 @@
 package tn.esprit.autoloc.service;
 
 import lombok.AllArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.CategorieVehicule;
 import tn.esprit.autoloc.domain.Equipement;
@@ -10,7 +12,12 @@ import tn.esprit.autoloc.repository.EquipementRepository;
 import tn.esprit.autoloc.repository.VehiculeRepository;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
+
+@Slf4j
 @Service
 @AllArgsConstructor
 
@@ -128,5 +135,22 @@ public class IVehiculeServiceImp implements IVehiculeService {
     @Override
     public List<Object[]> countVehiculesByAgence() {
         return vehiculeRepository.countVehiculesByAgence();
+    }
+
+    @Scheduled(initialDelay = 5, fixedRate = 60, timeUnit = TimeUnit.SECONDS)
+    public void actualiserEtatVehicules() {
+        List<Vehicule> vehicules = vehiculeRepository.findAll();
+        log.info("Actualisation des véhicules - Nombre total de véhicules : {}", vehicules.size());
+        log.info("Date et heure de l'actualisation : {}", LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss")));
+    }
+
+    @Scheduled(cron = "0 0 9 ? * MON")
+    public void genererRapportVehicules() {
+        List<Vehicule> vehicules = vehiculeRepository.findAll();
+        int total = vehicules.size();
+        log.info("===== Rapport hebdomadaire des véhicules =====");
+        log.info("Nombre total de véhicules : {}", total);
+        log.info("Date et heure de génération : {}", LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss")));
+        log.info("==============================================");
     }
 }
